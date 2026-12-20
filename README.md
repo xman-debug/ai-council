@@ -1,5 +1,7 @@
 # ai-council
 
+> A mediator that runs multi-AI collaboration: several models propose, debate, build, and review each other's work. AI-assisted development.
+
 複数のAIモデルに同じ依頼を独立に検討させ、匿名化した提案を相互評価し、
 議長役が反例と検査結果を優先して方針を決めるための、小さな仲介スクリプトです。
 多数決はしません。必要に応じて作者役が成果物を作り、別の参加者がレビューし、
