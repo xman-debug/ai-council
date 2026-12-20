@@ -1,0 +1,14 @@
+{
+  "mode": "discuss",
+  "public": false,
+  "approved": [],
+  "task": "公開用の短い作例を制作する。",
+  "participants": [
+    "gemini",
+    "zai",
+    "nim",
+    "typhoon"
+  ],
+  "chair": "typhoon",
+  "call_limit": 16
+}

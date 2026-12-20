@@ -1,0 +1,72 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "nvidia-proxy/minimaxai/minimax-m3.1-flash",
+  "permissions": [
+    {
+      "action": "shell",
+      "effect": "deny",
+      "resource": "*"
+    },
+    {
+      "action": "read",
+      "effect": "allow",
+      "resource": "*"
+    },
+    {
+      "action": "edit",
+      "effect": "allow",
+      "resource": "*"
+    },
+    {
+      "action": "glob",
+      "effect": "allow",
+      "resource": "*"
+    },
+    {
+      "action": "grep",
+      "effect": "allow",
+      "resource": "*"
+    },
+    {
+      "action": "shell",
+      "effect": "allow",
+      "resource": "ls -lh*"
+    }
+  ],
+  "providers": {
+    "nvidia-proxy": {
+      "name": "NVIDIA NIM via local proxy",
+      "env": [
+        "OPENCODE_NVIDIA_PROXY_KEY"
+      ],
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
+        "baseURL": "http://127.0.0.1:18771/v1"
+      },
+      "models": {
+        "minimaxai/minimax-m3.1-flash": {
+          "name": "minimaxai/minimax-m3.1-flash",
+          "capabilities": {
+            "input": [
+              "text"
+            ],
+            "output": [
+              "text"
+            ],
+            "tools": true
+          },
+          "cost": {
+            "input": 0,
+            "output": 0
+          },
+          "limit": {
+            "context": 128000,
+            "output": 16384
+          }
+        }
+      }
+    }
+  },
+  "share": "disabled",
+  "update": "disable"
+}

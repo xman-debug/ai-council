@@ -1,0 +1,72 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "typhoon-proxy/typhoon-v2.5-30b-a3b-instruct",
+  "permissions": [
+    {
+      "action": "shell",
+      "effect": "deny",
+      "resource": "*"
+    },
+    {
+      "action": "read",
+      "effect": "allow",
+      "resource": "*"
+    },
+    {
+      "action": "edit",
+      "effect": "allow",
+      "resource": "*"
+    },
+    {
+      "action": "glob",
+      "effect": "allow",
+      "resource": "*"
+    },
+    {
+      "action": "grep",
+      "effect": "allow",
+      "resource": "*"
+    },
+    {
+      "action": "shell",
+      "effect": "allow",
+      "resource": "python3 -m unittest*"
+    }
+  ],
+  "providers": {
+    "typhoon-proxy": {
+      "name": "Typhoon via local proxy",
+      "env": [
+        "OPENCODE_TYPHOON_PROXY_KEY"
+      ],
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
+        "baseURL": "http://127.0.0.1:18772/v1"
+      },
+      "models": {
+        "typhoon-v2.5-30b-a3b-instruct": {
+          "name": "Typhoon v2.5 30B A3B",
+          "capabilities": {
+            "input": [
+              "text"
+            ],
+            "output": [
+              "text"
+            ],
+            "tools": true
+          },
+          "cost": {
+            "input": 0,
+            "output": 0
+          },
+          "limit": {
+            "context": 128000,
+            "output": 16384
+          }
+        }
+      }
+    }
+  },
+  "share": "disabled",
+  "update": "disable"
+}

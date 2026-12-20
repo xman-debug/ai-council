@@ -1,0 +1,10 @@
+{
+  "mode": "discuss",
+  "public": false,
+  "approved": [],
+  "task": "公開用の短い作例を制作する。",
+  "author": "gemini",
+  "chair": "zai",
+  "produce": true,
+  "call_limit": 16
+}
